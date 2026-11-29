@@ -18,8 +18,18 @@ public class RightsGUI extends javax.swing.JFrame {
      */
     public RightsGUI() {
         initComponents();
+               showTopics(manager.getTopics());
+               
     }
-
+    
+        // puts the titles of the topics into the list
+    private void showTopics(java.util.ArrayList<RightsTopic> topics) {
+        javax.swing.DefaultListModel<String> model = new javax.swing.DefaultListModel<>();
+        for (RightsTopic t : topics) {
+            model.addElement(t.getTitle());
+        }
+        topicList.setModel(model);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -47,11 +57,11 @@ public class RightsGUI extends javax.swing.JFrame {
         saveBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        searchField = new javax.swing.JTextField();
+        searchBtn = new javax.swing.JButton();
+        deleteBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jList1 = new javax.swing.JList<>();
+        topicList = new javax.swing.JList<>();
         jPanel4 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         jRadioButton1 = new javax.swing.JRadioButton();
@@ -114,21 +124,23 @@ public class RightsGUI extends javax.swing.JFrame {
         jLabel7.setText("Search:");
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 70, 30));
 
-        jTextField4.addActionListener(this::jTextField4ActionPerformed);
-        jPanel3.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 300, -1));
+        searchField.addActionListener(this::searchFieldActionPerformed);
+        jPanel3.add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 300, -1));
 
-        jButton3.setText("Search");
-        jPanel3.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 90, 20));
+        searchBtn.setText("Search");
+        searchBtn.addActionListener(this::searchBtnActionPerformed);
+        jPanel3.add(searchBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 90, 20));
 
-        jButton4.setText("Delete");
-        jPanel3.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, -1, -1));
+        deleteBtn.setText("Delete");
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+        jPanel3.add(deleteBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, -1, -1));
 
-        jList1.setModel(new javax.swing.AbstractListModel<String>() {
+        topicList.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Breaks", "Holiday Pay", "Minimum Wage", "Sick Pay", "Workplace Safety" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        jScrollPane1.setViewportView(jList1);
+        jScrollPane1.setViewportView(topicList);
 
         jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 330, 100));
 
@@ -196,9 +208,9 @@ public class RightsGUI extends javax.swing.JFrame {
         
     }//GEN-LAST:event_saveBtnActionPerformed
 
-    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+    private void searchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchFieldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField4ActionPerformed
+    }//GEN-LAST:event_searchFieldActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         new fairwork.LandingGUI().setVisible(true);
@@ -206,7 +218,7 @@ public class RightsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void categoryBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryBoxActionPerformed
-        // TODO add your handling code here:
+      
     }//GEN-LAST:event_categoryBoxActionPerformed
 
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
@@ -216,6 +228,31 @@ public class RightsGUI extends javax.swing.JFrame {
         contactField.setText("");
         categoryBox.setSelectedIndex(0);
     }//GEN-LAST:event_clearBtnActionPerformed
+
+    private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
+               // shows topics whose title has the word in it
+        String keyword = searchField.getText();
+        java.util.ArrayList<RightsTopic> found = manager.searchTopic(keyword);
+        showTopics(found);
+
+        if (found.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No topics found.");
+        }
+    }//GEN-LAST:event_searchBtnActionPerformed
+
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+               // deletes the topic that's selected in the list
+        String selected = topicList.getSelectedValue();
+
+        if (selected == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please pick a topic from the list first.");
+            return;
+        }
+
+        manager.deleteTopic(selected);
+        showTopics(manager.getTopics());
+        javax.swing.JOptionPane.showMessageDialog(this, "Topic deleted.");
+    }//GEN-LAST:event_deleteBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -247,10 +284,9 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JButton clearBtn;
     private javax.swing.JTextField contactField;
     private javax.swing.JLabel contactLabel;
+    private javax.swing.JButton deleteBtn;
     private javax.swing.JTextField explanationField;
     private javax.swing.JLabel explanationLabel;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JLabel jLabel1;
@@ -259,7 +295,6 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -269,9 +304,11 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JRadioButton jRadioButton3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTextField jTextField4;
     private javax.swing.JButton saveBtn;
+    private javax.swing.JButton searchBtn;
+    private javax.swing.JTextField searchField;
     private javax.swing.JTextField titleField;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JList<String> topicList;
     // End of variables declaration//GEN-END:variables
 }
