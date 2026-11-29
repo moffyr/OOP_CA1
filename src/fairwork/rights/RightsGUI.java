@@ -24,6 +24,7 @@ public class RightsGUI extends javax.swing.JFrame {
         initComponents();
                showTopics(manager.getTopics());
         setUpQuiz();
+        
                
     }
     
@@ -97,6 +98,7 @@ public class RightsGUI extends javax.swing.JFrame {
         deleteBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         topicList = new javax.swing.JList<>();
+        viewBtn = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         questionLabel = new javax.swing.JLabel();
         option1 = new javax.swing.JRadioButton();
@@ -178,6 +180,10 @@ public class RightsGUI extends javax.swing.JFrame {
         jScrollPane1.setViewportView(topicList);
 
         jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 330, 100));
+
+        viewBtn.setText("View");
+        viewBtn.addActionListener(this::viewBtnActionPerformed);
+        jPanel3.add(viewBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 200, -1, -1));
 
         jTabbedPane1.addTab("Search Topics", jPanel3);
 
@@ -325,6 +331,22 @@ public class RightsGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_nextBtnActionPerformed
 
+    private void viewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewBtnActionPerformed
+               // shows the full topic that's selected in the list
+        String selected = topicList.getSelectedValue();
+
+        if (selected == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please pick a topic from the list first.");
+            return;
+        }
+
+        for (RightsTopic t : manager.getTopics()) {
+            if (t.getTitle().equals(selected)) {
+                javax.swing.JOptionPane.showMessageDialog(this, t.toString());
+            }
+        }
+    }//GEN-LAST:event_viewBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -381,5 +403,6 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JTextField titleField;
     private javax.swing.JLabel titleLabel;
     private javax.swing.JList<String> topicList;
+    private javax.swing.JButton viewBtn;
     // End of variables declaration//GEN-END:variables
 }
