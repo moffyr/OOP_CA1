@@ -10,6 +10,10 @@ package fairwork.rights;
  */
 public class RightsGUI extends javax.swing.JFrame {
         private TopicManager manager = new TopicManager();
+            private java.util.ArrayList<QuizQuestion> questions = new java.util.ArrayList<>();
+            private int current = 0;
+            private int score = 0;
+            private javax.swing.ButtonGroup optionGroup = new javax.swing.ButtonGroup();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RightsGUI.class.getName());
 
@@ -19,6 +23,7 @@ public class RightsGUI extends javax.swing.JFrame {
     public RightsGUI() {
         initComponents();
                showTopics(manager.getTopics());
+        setUpQuiz();
                
     }
     
@@ -29,6 +34,36 @@ public class RightsGUI extends javax.swing.JFrame {
             model.addElement(t.getTitle());
         }
         topicList.setModel(model);
+    }
+        // adds the 5 quiz questions and shows the first one
+    private void setUpQuiz() {
+        questions.add(new QuizQuestion("Who do you contact if you are not paid properly?",
+                new String[]{"WRC", "HSA", "The Gardai"}, 0));
+        questions.add(new QuizQuestion("Who do you contact if your workplace is not safe?",
+                new String[]{"WRC", "HSA", "The Gardai"}, 1));
+        questions.add(new QuizQuestion("If you work more than 6 hours, how long is your break?",
+                new String[]{"15 minutes", "30 minutes", "1 hour"}, 1));
+        questions.add(new QuizQuestion("Do part-time workers get paid annual leave?",
+                new String[]{"Yes", "No", "Only after a year"}, 0));
+        questions.add(new QuizQuestion("Can you be paid less than minimum wage for being part-time?",
+                new String[]{"Yes", "No", "Only at weekends"}, 1));
+
+        optionGroup.add(option1);
+        optionGroup.add(option2);
+        optionGroup.add(option3);
+        showQuestion();
+    }
+
+    // shows the current question its 3 options and the score
+    private void showQuestion() {
+        QuizQuestion q = questions.get(current);
+        questionLabel.setText("Question " + (current + 1) + ": " + q.getQuestion());
+        String[] options = q.getOptions();
+        option1.setText(options[0]);
+        option2.setText(options[1]);
+        option3.setText(options[2]);
+        optionGroup.clearSelection();
+        scoreLabel.setText("Score: " + score + "/" + questions.size());
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -63,12 +98,12 @@ public class RightsGUI extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         topicList = new javax.swing.JList<>();
         jPanel4 = new javax.swing.JPanel();
-        jLabel8 = new javax.swing.JLabel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jRadioButton3 = new javax.swing.JRadioButton();
-        jLabel9 = new javax.swing.JLabel();
-        jButton5 = new javax.swing.JButton();
+        questionLabel = new javax.swing.JLabel();
+        option1 = new javax.swing.JRadioButton();
+        option2 = new javax.swing.JRadioButton();
+        option3 = new javax.swing.JRadioButton();
+        scoreLabel = new javax.swing.JLabel();
+        nextBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -148,23 +183,24 @@ public class RightsGUI extends javax.swing.JFrame {
 
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel8.setText("Question 1:Who do you contact if youre not getting paid properly");
-        jPanel4.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, -1, 20));
+        questionLabel.setText("Question 1:Who do you contact if youre not getting paid properly");
+        jPanel4.add(questionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, -1, 20));
 
-        jRadioButton1.setText("Work Place Relations");
-        jPanel4.add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 40, -1, -1));
+        option1.setText("Work Place Relations");
+        jPanel4.add(option1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 40, -1, -1));
 
-        jRadioButton2.setText("HSA");
-        jPanel4.add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, -1, -1));
+        option2.setText("HSA");
+        jPanel4.add(option2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, -1, -1));
 
-        jRadioButton3.setText("Gardai");
-        jPanel4.add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 100, -1, -1));
+        option3.setText("Gardai");
+        jPanel4.add(option3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 100, -1, -1));
 
-        jLabel9.setText("Score:0/5");
-        jPanel4.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 20));
+        scoreLabel.setText("Score:0/5");
+        jPanel4.add(scoreLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 20));
 
-        jButton5.setText("Next");
-        jPanel4.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, -1, -1));
+        nextBtn.setText("Next");
+        nextBtn.addActionListener(this::nextBtnActionPerformed);
+        jPanel4.add(nextBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, -1, -1));
 
         jTabbedPane1.addTab("Rights Quiz", jPanel4);
 
@@ -254,6 +290,41 @@ public class RightsGUI extends javax.swing.JFrame {
         javax.swing.JOptionPane.showMessageDialog(this, "Topic deleted.");
     }//GEN-LAST:event_deleteBtnActionPerformed
 
+    private void nextBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBtnActionPerformed
+               // works out which option was picked (0, 1 or 2)
+        int choice = -1;
+        if (option1.isSelected()) {
+            choice = 0;
+        } else if (option2.isSelected()) {
+            choice = 1;
+        } else if (option3.isSelected()) {
+            choice = 2;
+        }
+
+        // stops here if nothing was picked
+        if (choice == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please pick an answer.");
+            return;
+        }
+
+        // adds a point if the answer is right
+        if (questions.get(current).checkAnswer(choice)) {
+            score++;
+        }
+
+        // goes to the next question, or shows the final score
+        current++;
+        if (current < questions.size()) {
+            showQuestion();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Quiz finished! You got " + score + " out of " + questions.size() + ".");
+            current = 0;
+            score = 0;
+            showQuestion();
+        }
+    }//GEN-LAST:event_nextBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -278,7 +349,7 @@ public class RightsGUI extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new RightsGUI().setVisible(true));
     }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> categoryBox;
     private javax.swing.JButton clearBtn;
@@ -287,24 +358,24 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JButton deleteBtn;
     private javax.swing.JTextField explanationField;
     private javax.swing.JLabel explanationLabel;
-    private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JButton nextBtn;
+    private javax.swing.JRadioButton option1;
+    private javax.swing.JRadioButton option2;
+    private javax.swing.JRadioButton option3;
+    private javax.swing.JLabel questionLabel;
     private javax.swing.JButton saveBtn;
+    private javax.swing.JLabel scoreLabel;
     private javax.swing.JButton searchBtn;
     private javax.swing.JTextField searchField;
     private javax.swing.JTextField titleField;
