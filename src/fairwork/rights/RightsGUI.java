@@ -9,6 +9,7 @@ package fairwork.rights;
  * @author salma
  */
 public class RightsGUI extends javax.swing.JFrame {
+        private TopicManager manager = new TopicManager();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RightsGUI.class.getName());
 
@@ -34,16 +35,16 @@ public class RightsGUI extends javax.swing.JFrame {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        titleLabel = new javax.swing.JLabel();
+        titleField = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        categoryBox = new javax.swing.JComboBox<>();
+        explanationLabel = new javax.swing.JLabel();
+        explanationField = new javax.swing.JTextField();
+        contactLabel = new javax.swing.JLabel();
+        contactField = new javax.swing.JTextField();
+        clearBtn = new javax.swing.JButton();
+        saveBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jTextField4 = new javax.swing.JTextField();
@@ -77,32 +78,34 @@ public class RightsGUI extends javax.swing.JFrame {
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
 
-        jLabel3.setText("Title:");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
+        titleLabel.setText("Title");
+        jPanel2.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
 
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, 450, 30));
+        titleField.addActionListener(this::titleFieldActionPerformed);
+        jPanel2.add(titleField, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, 450, 30));
 
         jLabel4.setText("Category;");
         jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 60, 20));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pay", "Safety", "Leave", " " }));
-        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 40, -1, -1));
+        categoryBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pay", "Safety", "Leave", " " }));
+        categoryBox.addActionListener(this::categoryBoxActionPerformed);
+        jPanel2.add(categoryBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 40, -1, -1));
 
-        jLabel5.setText("Explanation;");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 70, 20));
-        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 90, 450, 30));
+        explanationLabel.setText("Explanation;");
+        jPanel2.add(explanationLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 70, 20));
+        jPanel2.add(explanationField, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 90, 450, 30));
 
-        jLabel6.setText("Who to contact:");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 90, -1));
-        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 140, 450, -1));
+        contactLabel.setText("Who to contact");
+        jPanel2.add(contactLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 90, -1));
+        jPanel2.add(contactField, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 140, 450, -1));
 
-        jButton1.setText("Clear");
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, -1, -1));
+        clearBtn.setText("Clear");
+        clearBtn.addActionListener(this::clearBtnActionPerformed);
+        jPanel2.add(clearBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, -1, -1));
 
-        jButton2.setText("Save");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 193, -1, 20));
+        saveBtn.setText("Save");
+        saveBtn.addActionListener(this::saveBtnActionPerformed);
+        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 193, -1, 20));
 
         jTabbedPane1.addTab("Add Topic", jPanel2);
 
@@ -158,13 +161,40 @@ public class RightsGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void titleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_titleFieldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_titleFieldActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
+              // reads the title, category and explanation from the boxes
+        String title = titleField.getText();
+        String category = (String) categoryBox.getSelectedItem();
+        String explanation = explanationField.getText();
+
+        // stops here if the title or explanation is empty
+        if (title.isEmpty() || explanation.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please fill in the title and explanation.");
+            return;
+        }
+
+        // creates a pay safety or leave topic depending on the category
+        RightsTopic topic;
+        if (category.equals("Pay")) {
+            topic = new PayTopic(title, explanation);
+        } else if (category.equals("Safety")) {
+            topic = new SafetyTopic(title, explanation);
+        } else {
+            topic = new LeaveTopic(title, explanation);
+        }
+
+        // adds the topic to the arraylist
+        manager.addTopic(topic);
+
+        // shows who to contact for this topic
+        contactField.setText(topic.getWhereToReport());
+        javax.swing.JOptionPane.showMessageDialog(this, "Topic saved!");
+        
+    }//GEN-LAST:event_saveBtnActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
         // TODO add your handling code here:
@@ -174,6 +204,18 @@ public class RightsGUI extends javax.swing.JFrame {
         new fairwork.LandingGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void categoryBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryBoxActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_categoryBoxActionPerformed
+
+    private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        //clears the form
+        titleField.setText("");
+        explanationField.setText("");
+        contactField.setText("");
+        categoryBox.setSelectedIndex(0);
+    }//GEN-LAST:event_clearBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -201,19 +243,19 @@ public class RightsGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JComboBox<String> categoryBox;
+    private javax.swing.JButton clearBtn;
+    private javax.swing.JTextField contactField;
+    private javax.swing.JLabel contactLabel;
+    private javax.swing.JTextField explanationField;
+    private javax.swing.JLabel explanationLabel;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
@@ -227,9 +269,9 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JRadioButton jRadioButton3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
+    private javax.swing.JButton saveBtn;
+    private javax.swing.JTextField titleField;
+    private javax.swing.JLabel titleLabel;
     // End of variables declaration//GEN-END:variables
 }

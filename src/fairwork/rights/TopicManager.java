@@ -95,7 +95,7 @@ public class TopicManager {
                 }
             }
         } catch (IOException e) {
-            // no file yet the first time the app runs - that's fine
+            
         }
     }
 }
