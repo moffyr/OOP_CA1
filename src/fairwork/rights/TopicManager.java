@@ -8,10 +8,10 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 
 /**
- * TopicManager - keeps all  the topics in an ArrayList.
- * Add, display, search, delete, and save or load from a file.
+ * keeps all the rights topics in a list and saves them to a file.
  * @author Salma Hussein
  */
+ 
 public class TopicManager {
 
     private ArrayList<RightsTopic> topics;
@@ -22,13 +22,13 @@ public class TopicManager {
         loadFromFile();   // get the saved topics when the app opens
     }
 
-    // ADD a topic to the list, then save
+    // adds a topic then saves
     public void addTopic(RightsTopic t) {
         topics.add(t);
         saveToFile();
     }
 
-    // DISPLAY all topics as one piece of text
+    // shows all the topics
     public String displayTopics() {
         String result = "";
         for (RightsTopic t : topics) {
@@ -37,7 +37,7 @@ public class TopicManager {
         return result;
     }
 
-    // SEARCH : returns every topic whose title has the keyword in it
+    // finds topics with the word in the title
     public ArrayList<RightsTopic> searchTopic(String keyword) {
         ArrayList<RightsTopic> found = new ArrayList<>();
         for (RightsTopic t : topics) {
@@ -48,8 +48,8 @@ public class TopicManager {
         return found;
     }
 
-    // DELETE the topic with this title. Returns true if it was found.
-    public boolean deleteTopic(String title) {
+    // removes a topic by its title
+       public boolean deleteTopic(String title) {
         for (int i = 0; i < topics.size(); i++) {
             if (topics.get(i).getTitle().equalsIgnoreCase(title)) {
                 topics.remove(i);
@@ -64,7 +64,7 @@ public class TopicManager {
         return topics;
     }
 
-    // WRITE every topic to the file, one per line: category|title|explanation
+    // saves all topics to the file
     public void saveToFile() {
         try (PrintWriter out = new PrintWriter(new FileWriter(fileName))) {
             for (RightsTopic t : topics) {
@@ -75,7 +75,7 @@ public class TopicManager {
         }
     }
 
-    // READ the file and rebuild the topics
+    // reads the topics back from the file
     public void loadFromFile() {
         try (BufferedReader in = new BufferedReader(new FileReader(fileName))) {
             String line;
@@ -95,7 +95,7 @@ public class TopicManager {
                 }
             }
         } catch (IOException e) {
-            
+                       // no file yet the first time so nothing to load 
         }
     }
 }
