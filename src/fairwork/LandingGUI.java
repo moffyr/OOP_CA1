@@ -60,7 +60,7 @@ public class LandingGUI extends javax.swing.JFrame {
         rightsTitleLbl.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         rightsTitleLbl.setText("Know Your Rights");
 
-        rightsPreviewLbl.setText("<html>Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.<html>");
+        rightsPreviewLbl.setText("<html>Learn your rights at work and who to contact for help.</html>");
         rightsPreviewLbl.setVerticalAlignment(javax.swing.SwingConstants.TOP);
 
         rightsOpenBtn.setText("Open");
