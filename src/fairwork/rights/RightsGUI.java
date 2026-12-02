@@ -75,9 +75,6 @@ public class RightsGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jButton6 = new javax.swing.JButton();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -91,6 +88,13 @@ public class RightsGUI extends javax.swing.JFrame {
         contactField = new javax.swing.JTextField();
         clearBtn = new javax.swing.JButton();
         saveBtn = new javax.swing.JButton();
+        jPanel4 = new javax.swing.JPanel();
+        questionLabel = new javax.swing.JLabel();
+        option1 = new javax.swing.JRadioButton();
+        option2 = new javax.swing.JRadioButton();
+        option3 = new javax.swing.JRadioButton();
+        scoreLabel = new javax.swing.JLabel();
+        nextBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         searchField = new javax.swing.JTextField();
@@ -99,34 +103,16 @@ public class RightsGUI extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         topicList = new javax.swing.JList<>();
         viewBtn = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
-        questionLabel = new javax.swing.JLabel();
-        option1 = new javax.swing.JRadioButton();
-        option2 = new javax.swing.JRadioButton();
-        option3 = new javax.swing.JRadioButton();
-        scoreLabel = new javax.swing.JLabel();
-        nextBtn = new javax.swing.JButton();
+        homeBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setText("Know Your Rights");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 220, -1));
-
-        jButton6.setText("Home");
-        jButton6.addActionListener(this::jButton6ActionPerformed);
-        jPanel1.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, -1, -1));
-
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 700, 150));
 
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
 
         titleLabel.setText("Title");
-        jPanel2.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
+        jPanel2.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         titleField.addActionListener(this::titleFieldActionPerformed);
         jPanel2.add(titleField, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, 450, 30));
@@ -152,9 +138,32 @@ public class RightsGUI extends javax.swing.JFrame {
 
         saveBtn.setText("Save");
         saveBtn.addActionListener(this::saveBtnActionPerformed);
-        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 193, -1, 20));
+        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 190, -1, 20));
 
         jTabbedPane1.addTab("Add Topic", jPanel2);
+
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        questionLabel.setText("Question 1:Who do you contact if youre not getting paid properly");
+        jPanel4.add(questionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, -1, 20));
+
+        option1.setText("Work Place Relations");
+        jPanel4.add(option1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 40, -1, -1));
+
+        option2.setText("HSA");
+        jPanel4.add(option2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, -1, -1));
+
+        option3.setText("Gardai");
+        jPanel4.add(option3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 100, -1, -1));
+
+        scoreLabel.setText("Score:0/5");
+        jPanel4.add(scoreLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 20));
+
+        nextBtn.setText("Next");
+        nextBtn.addActionListener(this::nextBtnActionPerformed);
+        jPanel4.add(nextBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, -1, -1));
+
+        jTabbedPane1.addTab("Rights Quiz", jPanel4);
 
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -187,30 +196,11 @@ public class RightsGUI extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Search Topics", jPanel3);
 
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 660, 350));
 
-        questionLabel.setText("Question 1:Who do you contact if youre not getting paid properly");
-        jPanel4.add(questionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, -1, 20));
-
-        option1.setText("Work Place Relations");
-        jPanel4.add(option1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 40, -1, -1));
-
-        option2.setText("HSA");
-        jPanel4.add(option2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, -1, -1));
-
-        option3.setText("Gardai");
-        jPanel4.add(option3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 100, -1, -1));
-
-        scoreLabel.setText("Score:0/5");
-        jPanel4.add(scoreLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 20));
-
-        nextBtn.setText("Next");
-        nextBtn.addActionListener(this::nextBtnActionPerformed);
-        jPanel4.add(nextBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, -1, -1));
-
-        jTabbedPane1.addTab("Rights Quiz", jPanel4);
-
-        getContentPane().add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 690, 270));
+        homeBtn.setText("Home");
+        homeBtn.addActionListener(this::homeBtnActionPerformed);
+        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -253,11 +243,6 @@ public class RightsGUI extends javax.swing.JFrame {
     private void searchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchFieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchFieldActionPerformed
-
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        new fairwork.LandingGUI().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_jButton6ActionPerformed
 
     private void categoryBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryBoxActionPerformed
       
@@ -347,6 +332,11 @@ public class RightsGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_viewBtnActionPerformed
 
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+        new fairwork.LandingGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_homeBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -380,12 +370,10 @@ public class RightsGUI extends javax.swing.JFrame {
     private javax.swing.JButton deleteBtn;
     private javax.swing.JTextField explanationField;
     private javax.swing.JLabel explanationLabel;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton homeBtn;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;

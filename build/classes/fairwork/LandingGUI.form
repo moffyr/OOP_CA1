@@ -133,7 +133,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="rightsPreviewLbl">
           <Properties>
-            <Property name="text" type="java.lang.String" value="&lt;html&gt;Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.&lt;html&gt;"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;Learn your rights at work and who to contact for help.&lt;/html&gt;"/>
             <Property name="verticalAlignment" type="int" value="1"/>
           </Properties>
         </Component>
