@@ -79,6 +79,7 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         clearBtn = new javax.swing.JButton();
         viewShiftsBtn = new javax.swing.JButton();
         homeBtn = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
         summaryPnl = new javax.swing.JPanel();
         summaryTitleLbl = new javax.swing.JLabel();
         fromLbl = new javax.swing.JLabel();
@@ -115,12 +116,13 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         saveBtn1 = new javax.swing.JButton();
         compareBtn = new javax.swing.JButton();
         homeBtn2 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         addShiftTitleLbl.setBackground(new java.awt.Color(255, 255, 255));
-        addShiftTitleLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        addShiftTitleLbl.setText("    Add Work Shift");
+        addShiftTitleLbl.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        addShiftTitleLbl.setText("Add Work Shift");
 
         shiftPnl.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -338,6 +340,10 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(105, 105, 105));
+        jLabel1.setText("<html>Shift workers are often underpaid without knowing it. Log each shift so you have your own record of the hours you worked.</html>");
+
         javax.swing.GroupLayout addShiftPnlLayout = new javax.swing.GroupLayout(addShiftPnl);
         addShiftPnl.setLayout(addShiftPnlLayout);
         addShiftPnlLayout.setHorizontalGroup(
@@ -345,22 +351,26 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
             .addGroup(addShiftPnlLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(addShiftTitleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(addShiftPnlLayout.createSequentialGroup()
                         .addComponent(shiftPnl, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(addShiftPnlLayout.createSequentialGroup()
+                                .addGap(18, 18, 18)
                                 .addComponent(payPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 33, Short.MAX_VALUE))
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(addShiftPnlLayout.createSequentialGroup()
-                                .addGap(15, 15, 15)
+                                .addGap(33, 33, 33)
                                 .addComponent(viewShiftsBtn)
-                                .addGap(48, 48, 48)
-                                .addComponent(clearBtn)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(clearBtn)
+                                .addGap(54, 54, 54)
                                 .addComponent(saveBtn)
-                                .addGap(38, 38, 38))))))
+                                .addGap(38, 38, 38))))
+                    .addGroup(addShiftPnlLayout.createSequentialGroup()
+                        .addComponent(addShiftTitleLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 688, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
             .addGroup(addShiftPnlLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(homeBtn)
@@ -370,18 +380,20 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
             addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(addShiftPnlLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(addShiftTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addShiftTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(shiftPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(addShiftPnlLayout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, addShiftPnlLayout.createSequentialGroup()
                         .addComponent(payPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(addShiftPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(viewShiftsBtn)
                             .addComponent(clearBtn)
                             .addComponent(saveBtn))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
                 .addComponent(homeBtn)
                 .addGap(18, 18, 18))
         );
@@ -390,6 +402,7 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
 
         summaryTitleLbl.setBackground(new java.awt.Color(255, 255, 255));
         summaryTitleLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        summaryTitleLbl.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         summaryTitleLbl.setText("Hours & Earnings Summary");
         summaryTitleLbl.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 25, 0, 0));
         summaryTitleLbl.setOpaque(true);
@@ -478,9 +491,15 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         summaryPnl.setLayout(summaryPnlLayout);
         summaryPnlLayout.setHorizontalGroup(
             summaryPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(summaryTitleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(summaryPnlLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(homeBtn1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(summaryPnlLayout.createSequentialGroup()
                 .addGroup(summaryPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(summaryPnlLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(shiftsPnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(summaryPnlLayout.createSequentialGroup()
                         .addGap(18, 18, 18)
                         .addComponent(fromLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -492,21 +511,15 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
                         .addComponent(toTF, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(30, 30, 30)
                         .addComponent(showBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 237, Short.MAX_VALUE))
-                    .addGroup(summaryPnlLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(shiftsPnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(summaryPnlLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(homeBtn1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(summaryTitleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         summaryPnlLayout.setVerticalGroup(
             summaryPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(summaryPnlLayout.createSequentialGroup()
                 .addComponent(summaryTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(summaryPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(fromLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(fromTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -515,7 +528,7 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
                     .addComponent(showBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(shiftsPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
                 .addComponent(homeBtn1)
                 .addGap(17, 17, 17))
         );
@@ -709,36 +722,47 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         homeBtn2.setText("Home");
         homeBtn2.addActionListener(this::homeBtn2ActionPerformed);
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setText("<html>If you were underpaid, keep this record. You can use it as evidence with your employer or the Workplace Relations Commission (WRC).</html>");
+
         javax.swing.GroupLayout comparisonPnlLayout = new javax.swing.GroupLayout(comparisonPnl);
         comparisonPnl.setLayout(comparisonPnlLayout);
         comparisonPnlLayout.setHorizontalGroup(
             comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(comparisonPnlLayout.createSequentialGroup()
-                .addComponent(comparisonTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 900, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(comparisonPnlLayout.createSequentialGroup()
                 .addGroup(comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(comparisonPnlLayout.createSequentialGroup()
                         .addGroup(comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(comparisonPnlLayout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(periodPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(comparisonPnlLayout.createSequentialGroup()
+                                        .addContainerGap()
+                                        .addComponent(periodPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(comparisonPnlLayout.createSequentialGroup()
+                                        .addGap(82, 82, 82)
+                                        .addComponent(saveBtn1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(32, 32, 32)
+                                        .addComponent(compareBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(18, 18, 18)
+                                .addComponent(historyPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(comparisonPnlLayout.createSequentialGroup()
-                                .addGap(82, 82, 82)
-                                .addComponent(saveBtn1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(32, 32, 32)
-                                .addComponent(compareBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(18, 18, 18)
-                        .addComponent(historyPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(20, 20, 20)
+                                .addComponent(homeBtn2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 11, Short.MAX_VALUE))
                     .addGroup(comparisonPnlLayout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(homeBtn2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(comparisonTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         comparisonPnlLayout.setVerticalGroup(
             comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(comparisonPnlLayout.createSequentialGroup()
-                .addComponent(comparisonTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(comparisonTitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(comparisonPnlLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel2)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(comparisonPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(comparisonPnlLayout.createSequentialGroup()
@@ -759,7 +783,7 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 876, Short.MAX_VALUE)
+            .addComponent(jTabbedPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1097,6 +1121,8 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
     private javax.swing.JButton homeBtn;
     private javax.swing.JButton homeBtn1;
     private javax.swing.JButton homeBtn2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JLabel paidHoursLbl;
     private javax.swing.JTextField paidHoursTF;
