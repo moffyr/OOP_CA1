@@ -173,10 +173,10 @@ public class LandingGUI extends javax.swing.JFrame {
                         .addComponent(rightsTitleLbl2)
                         .addGap(0, 42, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, rightsPnl2Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(rightsPnl2Layout.createSequentialGroup()
+                .addGap(75, 75, 75)
                 .addComponent(rightsOpenBtn2)
-                .addGap(75, 75, 75))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         rightsPnl2Layout.setVerticalGroup(
             rightsPnl2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
