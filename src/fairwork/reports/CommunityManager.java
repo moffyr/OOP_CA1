@@ -13,8 +13,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- * @version 1
- * @author mahaj
+ * 
+ * @author Ritika Mahajan
  * 
  */
 public class CommunityManager {
@@ -57,7 +57,7 @@ public class CommunityManager {
         return results;
     }
     
-    //SEARCH POSTS
+    //SEARCH THE POSTS
     public ArrayList<CommunityPost> searchPosts(String keyword){
         ArrayList<CommunityPost> results = new ArrayList<>();
         String term = keyword.trim().toLowerCase();

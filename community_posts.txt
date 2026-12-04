@@ -1,10 +1,8 @@
-META|6|5
-VIOLATION|1|Wages & Pay|vds|vd|v dc|false|0
-COMMENT|1|true|v zd
-COMMENT|2|true|cvz
-COMMENT|3|true|cas
-COMMENT|4|true|csa
-VIOLATION|2|Wages & Pay|ca|ca|cDS|false|0
-SOLUTION|3|Wages & Pay|dqw|caS|caS|cSA|false|0
-SOLUTION|4|Wages & Pay|hello|thisstat|thisstat|thatsol|false|0
-SOLUTION|5|Discrimination|v ds|cszd|cszd|vd sz|false|0
+META|4|5
+VIOLATION|1|Wages & Pay|14/11/2026|Unpaid Overtime Hours|Worked six extra hours across two shifts without overtime pay or time off in lieu.|true|2
+COMMENT|1|false|Keep copies of your clock-in times and rota sheets in case you raise a pay query.
+COMMENT|2|true|Same thing happened on late night shifts at my workplace last month.
+SOLUTION|2|Working Hours|Advance Shift Rota Publishing|Shift rotas are often posted less than 48 hours before start time.|Late roster changes make it hard to plan rest breaks and personal commitments.|Publish confirmed weekly rotas at least seven days in advance and log any last-minute changes.|false|4
+COMMENT|3|false|A clear weekly schedule would prevent a lot of last-minute cover stress.
+COMMENT|4|true|Thankyou for sharing your experiences
+VIOLATION|3|Safety|21/11/2026|Blocked Emergency Exit Door|Stock boxes were stacked in front of the rear fire exit corridor during restocking.|true|1

@@ -107,6 +107,7 @@ public class RightsGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(930, 930));
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTabbedPane1.setPreferredSize(new java.awt.Dimension(900, 485));
@@ -142,7 +143,7 @@ public class RightsGUI extends javax.swing.JFrame {
 
         saveBtn.setText("Save");
         saveBtn.addActionListener(this::saveBtnActionPerformed);
-        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 190, -1, 20));
+        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 190, -1, -1));
 
         jTabbedPane1.addTab("Add Topic", jPanel2);
 
@@ -204,7 +205,7 @@ public class RightsGUI extends javax.swing.JFrame {
 
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
-        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 505, -1, -1));
+        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 505, -1, -1));
 
         setBounds(0, 0, 930, 600);
     }// </editor-fold>//GEN-END:initComponents
