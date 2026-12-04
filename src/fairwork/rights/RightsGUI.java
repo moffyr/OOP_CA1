@@ -106,7 +106,7 @@ public class RightsGUI extends javax.swing.JFrame {
         homeBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(930, 590));
+        setPreferredSize(new java.awt.Dimension(930, 930));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTabbedPane1.setPreferredSize(new java.awt.Dimension(900, 485));
@@ -206,7 +206,7 @@ public class RightsGUI extends javax.swing.JFrame {
         homeBtn.addActionListener(this::homeBtnActionPerformed);
         getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 505, -1, -1));
 
-        pack();
+        setBounds(0, 0, 930, 600);
     }// </editor-fold>//GEN-END:initComponents
 
     private void titleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_titleFieldActionPerformed
