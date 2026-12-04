@@ -806,7 +806,8 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void btnBackToHome2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToHome2ActionPerformed
-        // TODO add your handling code here:
+        new fairwork.LandingGUI().setVisible(true);
+        this.dispose(); 
     }//GEN-LAST:event_btnBackToHome2ActionPerformed
 
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
@@ -814,7 +815,8 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_txtSearchActionPerformed
 
     private void btnBackToHome3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToHome3ActionPerformed
-        // TODO add your handling code here:
+        new fairwork.LandingGUI().setVisible(true);
+        this.dispose(); 
     }//GEN-LAST:event_btnBackToHome3ActionPerformed
 
 
