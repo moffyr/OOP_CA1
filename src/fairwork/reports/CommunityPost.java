@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author mahaj
+ * @author Ritika Mahajan
  */
 
 //superclass
