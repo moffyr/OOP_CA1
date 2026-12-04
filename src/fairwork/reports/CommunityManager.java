@@ -57,7 +57,7 @@ public class CommunityManager {
         return results;
     }
     
-    //SEARCH POSTS
+    //SEARCH THE POSTS
     public ArrayList<CommunityPost> searchPosts(String keyword){
         ArrayList<CommunityPost> results = new ArrayList<>();
         String term = keyword.trim().toLowerCase();
