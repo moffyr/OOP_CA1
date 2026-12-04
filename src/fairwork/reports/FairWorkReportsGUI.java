@@ -571,6 +571,26 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         txtPostDisplay.setText("");
         txtCommentsDisplay1.setText("");
     }
+    //for keeping the selected post displayed while adding a comment
+    private void displaySelectedPost(int rowIndex) {
+        if (rowIndex >= 0 && rowIndex < displayedPosts.size()) {
+            CommunityPost selectedPost = displayedPosts.get(rowIndex);
+            txtPostDisplay.setText(selectedPost.getDetails());
+
+            String commentsText = "";
+            if (selectedPost.getComments().isEmpty()) {
+                commentsText = "No comments yet.";
+            } else {
+                for (Comment comment : selectedPost.getComments()) {
+                    commentsText += comment.getCommentDetails() + "\n";
+                }
+            }
+            txtCommentsDisplay1.setText(commentsText);
+        } else {
+            txtPostDisplay.setText("");
+            txtCommentsDisplay1.setText("");
+        }
+    }
     
     private void chkViolationAnonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkViolationAnonActionPerformed
         // TODO add your handling code here:
@@ -662,6 +682,10 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         manager.saveToFile();
         txtCommentInput.setText("");
         refreshPostsTable(manager.getAllPosts());
+        if (selectedRow < tblPosts.getRowCount()) {
+            tblPosts.setRowSelectionInterval(selectedRow, selectedRow);
+            displaySelectedPost(selectedRow);
+        }
     }//GEN-LAST:event_btnAddCommentActionPerformed
 
     private void txtCommentInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCommentInputActionPerformed
@@ -703,6 +727,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
 
     private void tblPostsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPostsMouseClicked
         int selectedRow = tblPosts.getSelectedRow();
+        displaySelectedPost(selectedRow);
         if (selectedRow >= 0 && selectedRow < displayedPosts.size()) {
             CommunityPost selectedPost = displayedPosts.get(selectedRow);
             txtPostDisplay.setText(selectedPost.getDetails());
