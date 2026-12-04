@@ -1,0 +1,10 @@
+META|6|5
+VIOLATION|1|Wages & Pay|vds|vd|v dc|false|0
+COMMENT|1|true|v zd
+COMMENT|2|true|cvz
+COMMENT|3|true|cas
+COMMENT|4|true|csa
+VIOLATION|2|Wages & Pay|ca|ca|cDS|false|0
+SOLUTION|3|Wages & Pay|dqw|caS|caS|cSA|false|0
+SOLUTION|4|Wages & Pay|hello|thisstat|thisstat|thatsol|false|0
+SOLUTION|5|Discrimination|v ds|cszd|cszd|vd sz|false|0
