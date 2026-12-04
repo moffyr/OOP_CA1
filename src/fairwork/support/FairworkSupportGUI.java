@@ -119,6 +119,7 @@ public class FairworkSupportGUI extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         addShiftTitleLbl.setBackground(new java.awt.Color(255, 255, 255));
         addShiftTitleLbl.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
