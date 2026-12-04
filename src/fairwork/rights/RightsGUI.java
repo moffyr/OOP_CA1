@@ -143,7 +143,7 @@ public class RightsGUI extends javax.swing.JFrame {
 
         saveBtn.setText("Save");
         saveBtn.addActionListener(this::saveBtnActionPerformed);
-        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 190, -1, 20));
+        jPanel2.add(saveBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 190, -1, -1));
 
         jTabbedPane1.addTab("Add Topic", jPanel2);
 
@@ -201,13 +201,13 @@ public class RightsGUI extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Search Topics", jPanel3);
 
-        getContentPane().add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 900, 320));
+        getContentPane().add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 900, 485));
 
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
-        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 330, -1, -1));
+        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 505, -1, -1));
 
-        setBounds(0, 0, 890, 502);
+        setBounds(0, 0, 930, 600);
     }// </editor-fold>//GEN-END:initComponents
 
     private void titleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_titleFieldActionPerformed
