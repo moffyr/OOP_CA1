@@ -79,13 +79,17 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         scrPostDisplay = new javax.swing.JScrollPane();
         txtPostDisplay = new javax.swing.JTextArea();
         txtCommentInput = new javax.swing.JTextField();
-        btnAddComment = new javax.swing.JButton();
+        btnDeletePost = new javax.swing.JButton();
         pnlSelectedPostBox = new javax.swing.JPanel();
         scrCommentsDisplay1 = new javax.swing.JScrollPane();
         txtCommentsDisplay1 = new javax.swing.JTextArea();
+        btnAddComment1 = new javax.swing.JButton();
+        btnLikePost = new javax.swing.JButton();
         lblShowCategory = new javax.swing.JLabel();
         cmbFilterCategory = new javax.swing.JComboBox<>();
         btnShowFilter = new javax.swing.JButton();
+        txtSearch = new javax.swing.JTextField();
+        jButton1 = new javax.swing.JButton();
         btnBackToHome = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -410,8 +414,8 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
 
         txtCommentInput.addActionListener(this::txtCommentInputActionPerformed);
 
-        btnAddComment.setText("Add Comment");
-        btnAddComment.addActionListener(this::btnAddCommentActionPerformed);
+        btnDeletePost.setText("Delete Post");
+        btnDeletePost.addActionListener(this::btnDeletePostActionPerformed);
 
         javax.swing.GroupLayout pnlSelectedPostBoxLayout = new javax.swing.GroupLayout(pnlSelectedPostBox);
         pnlSelectedPostBox.setLayout(pnlSelectedPostBoxLayout);
@@ -428,6 +432,12 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         txtCommentsDisplay1.setRows(5);
         scrCommentsDisplay1.setViewportView(txtCommentsDisplay1);
 
+        btnAddComment1.setText("Add Comment");
+        btnAddComment1.addActionListener(this::btnAddComment1ActionPerformed);
+
+        btnLikePost.setText("Like Post");
+        btnLikePost.addActionListener(this::btnLikePostActionPerformed);
+
         javax.swing.GroupLayout pnlPostDetailsLayout = new javax.swing.GroupLayout(pnlPostDetails);
         pnlPostDetails.setLayout(pnlPostDetailsLayout);
         pnlPostDetailsLayout.setHorizontalGroup(
@@ -436,24 +446,33 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(lblSelectedPost, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lblCommentHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(scrCommentsDisplay1)
                         .addGroup(pnlPostDetailsLayout.createSequentialGroup()
-                            .addComponent(scrPostDisplay, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlPostDetailsLayout.createSequentialGroup()
+                                    .addComponent(lblSelectedPost, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(btnLikePost, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(btnDeletePost))
+                                .addComponent(scrPostDisplay, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(pnlSelectedPostBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addComponent(scrCommentsDisplay1))
+                            .addComponent(pnlSelectedPostBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(pnlPostDetailsLayout.createSequentialGroup()
                         .addComponent(txtCommentInput, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnAddComment)))
+                        .addGap(18, 18, 18)
+                        .addComponent(btnAddComment1)))
                 .addContainerGap(9, Short.MAX_VALUE))
         );
         pnlPostDetailsLayout.setVerticalGroup(
             pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlPostDetailsLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(lblSelectedPost)
+                .addGap(13, 13, 13)
+                .addGroup(pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSelectedPost)
+                    .addComponent(btnDeletePost)
+                    .addComponent(btnLikePost))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlSelectedPostBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -465,7 +484,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPostDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtCommentInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAddComment))
+                    .addComponent(btnAddComment1))
                 .addContainerGap())
         );
 
@@ -476,25 +495,31 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         btnShowFilter.setText("Show");
         btnShowFilter.addActionListener(this::btnShowFilterActionPerformed);
 
+        jButton1.setText("Search");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
         javax.swing.GroupLayout pnlBrowsePostsTabLayout = new javax.swing.GroupLayout(pnlBrowsePostsTab);
         pnlBrowsePostsTab.setLayout(pnlBrowsePostsTabLayout);
         pnlBrowsePostsTabLayout.setHorizontalGroup(
             pnlBrowsePostsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBrowsePostsTabLayout.createSequentialGroup()
-                .addGroup(pnlBrowsePostsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlBrowsePostsTabLayout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addComponent(lblShowCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbFilterCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnShowFilter))
-                    .addGroup(pnlBrowsePostsTabLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(pnlPostsList, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pnlPostDetails, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap()
+                .addComponent(pnlPostsList, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlPostDetails, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnlBrowsePostsTabLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(lblShowCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbFilterCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnShowFilter)
+                .addGap(67, 67, 67)
+                .addComponent(txtSearch)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton1)
+                .addGap(17, 17, 17))
         );
         pnlBrowsePostsTabLayout.setVerticalGroup(
             pnlBrowsePostsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -503,7 +528,9 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addGroup(pnlBrowsePostsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblShowCategory)
                     .addComponent(cmbFilterCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnShowFilter))
+                    .addComponent(btnShowFilter)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlBrowsePostsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(pnlPostDetails, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -664,29 +691,27 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtIncidentDateActionPerformed
 
-    private void btnAddCommentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCommentActionPerformed
+    private void btnDeletePostActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeletePostActionPerformed
         int selectedRow = tblPosts.getSelectedRow();
         if (selectedRow < 0 || selectedRow >= displayedPosts.size()) {
-            JOptionPane.showMessageDialog(this, "Select a post in the table first.");
+            JOptionPane.showMessageDialog(this, "Please select a post from the table");
             return;
         }
 
-        String commentText = txtCommentInput.getText().trim();
-        if (commentText.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please enter a comment before clicking Add Comment.");
-            return;
-        }
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete this post?",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION); 
 
-        int postId = displayedPosts.get(selectedRow).getPostId();
-        manager.addCommentToPost(postId, commentText, true);
-        manager.saveToFile();
-        txtCommentInput.setText("");
-        refreshPostsTable(manager.getAllPosts());
-        if (selectedRow < tblPosts.getRowCount()) {
-            tblPosts.setRowSelectionInterval(selectedRow, selectedRow);
-            displaySelectedPost(selectedRow);
+        if (confirm == JOptionPane.YES_OPTION) {
+            int postId = displayedPosts.get(selectedRow).getPostId();
+            manager.deletePostById(postId);
+            manager.saveToFile();
+            refreshPostsTable(manager.getAllPosts());
+            JOptionPane.showMessageDialog(this, "Post deleted.");
         }
-    }//GEN-LAST:event_btnAddCommentActionPerformed
+    }//GEN-LAST:event_btnDeletePostActionPerformed
 
     private void txtCommentInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCommentInputActionPerformed
         // TODO add your handling code here:
@@ -748,6 +773,36 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_chkSolutionAnonActionPerformed
 
+    private void btnAddComment1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddComment1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddComment1ActionPerformed
+
+    private void btnLikePostActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLikePostActionPerformed
+        int selectedRow = tblPosts.getSelectedRow();
+        if (selectedRow < 0 || selectedRow >= displayedPosts.size()) {
+            JOptionPane.showMessageDialog(this, "Select a post in the table first.");
+            return;
+        }
+
+        int postId = displayedPosts.get(selectedRow).getPostId(); 
+        manager.likePostById(postId);
+        manager.saveToFile();
+        refreshPostsTable(manager.getAllPosts());
+        if (selectedRow < tblPosts.getRowCount()) {
+            tblPosts.setRowSelectionInterval(selectedRow, selectedRow);
+            displaySelectedPost(selectedRow);
+        }
+    }//GEN-LAST:event_btnLikePostActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String keyword = txtSearch.getText().trim();
+        if (keyword.isEmpty()) {
+            refreshPostsTable(manager.getAllPosts());
+            return;
+        }
+        refreshPostsTable(manager.searchPosts(keyword));
+    }//GEN-LAST:event_jButton1ActionPerformed
+
 
     /**
      * @param args the command line arguments
@@ -775,10 +830,12 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAddComment;
+    private javax.swing.JButton btnAddComment1;
     private javax.swing.JButton btnBackToHome;
     private javax.swing.JButton btnClearSolution;
     private javax.swing.JButton btnClearViolation;
+    private javax.swing.JButton btnDeletePost;
+    private javax.swing.JButton btnLikePost;
     private javax.swing.JButton btnShowFilter;
     private javax.swing.JButton btnSubmitSolution;
     private javax.swing.JButton btnSubmitViolation;
@@ -788,6 +845,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbFilterCategory;
     private javax.swing.JComboBox<String> cmbSolutionCategory;
     private javax.swing.JComboBox<String> cmbViolationCategory;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel lblCommentHeading;
     private javax.swing.JLabel lblIncidentDate;
     private javax.swing.JLabel lblPostsHeading;
@@ -825,6 +883,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     private javax.swing.JTextArea txtPostDisplay;
     private javax.swing.JTextArea txtProblemStatement;
     private javax.swing.JTextArea txtProposedSolution;
+    private javax.swing.JTextField txtSearch;
     private javax.swing.JTextField txtSolutionTitle;
     private javax.swing.JTextField txtViolationDesc;
     private javax.swing.JTextField txtViolationTitle;
