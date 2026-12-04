@@ -178,10 +178,11 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                     .addGroup(pnlReportCardLayout.createSequentialGroup()
                         .addComponent(txtViolationDesc, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(pnlReportCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(pnlReportCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(chkViolationAnon, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnClearViolation)
-                            .addComponent(btnSubmitViolation))
+                            .addGroup(pnlReportCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(btnClearViolation)
+                                .addComponent(btnSubmitViolation)))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
@@ -203,10 +204,10 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
             pnlReportViolationTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlReportViolationTabLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(pnlReportCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlReportCard, javax.swing.GroupLayout.PREFERRED_SIZE, 322, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnBackToHome)
-                .addContainerGap(96, Short.MAX_VALUE))
+                .addContainerGap(102, Short.MAX_VALUE))
         );
 
         tabReports.addTab("Report Violation", pnlReportViolationTab);
@@ -298,7 +299,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                     .addGroup(pnlSuggestionCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnSubmitSolution)
                         .addComponent(btnClearSolution)))
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         pnlQuizBanner.setBackground(new java.awt.Color(255, 255, 255));
@@ -353,7 +354,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addComponent(pnlSuggestionCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnBackToHome2)
-                .addContainerGap(113, Short.MAX_VALUE))
+                .addContainerGap(119, Short.MAX_VALUE))
         );
 
         tabReports.addTab("Suggest Solution", pnlSuggestSolutionTab);
