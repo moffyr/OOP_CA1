@@ -6,7 +6,7 @@ package fairwork.reports;
 
 /**
  *
- * @author mahaj
+ * @author Ritika Mahajan
  */
 
 //subclass (ViolationReport) inherits from superclass (CommunityPost)

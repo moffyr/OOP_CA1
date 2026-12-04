@@ -200,13 +200,13 @@ public class RightsGUI extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Search Topics", jPanel3);
 
-        getContentPane().add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 900, 485));
+        getContentPane().add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 900, 320));
 
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
-        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 505, -1, -1));
+        getContentPane().add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 330, -1, -1));
 
-        setBounds(0, 0, 930, 600);
+        setBounds(0, 0, 890, 502);
     }// </editor-fold>//GEN-END:initComponents
 
     private void titleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_titleFieldActionPerformed

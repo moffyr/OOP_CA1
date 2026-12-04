@@ -9,7 +9,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  *
- * @author mahaj
+ * @author Ritika Mahajan
  */
 public class FairWorkReportsGUI extends javax.swing.JFrame {
     
@@ -206,7 +206,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addComponent(pnlReportCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnBackToHome)
-                .addContainerGap(31, Short.MAX_VALUE))
+                .addContainerGap(96, Short.MAX_VALUE))
         );
 
         tabReports.addTab("Report Violation", pnlReportViolationTab);
@@ -351,9 +351,9 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addComponent(pnlQuizBanner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlSuggestionCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnBackToHome2)
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addContainerGap(113, Short.MAX_VALUE))
         );
 
         tabReports.addTab("Suggest Solution", pnlSuggestSolutionTab);
@@ -567,7 +567,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addContainerGap(76, Short.MAX_VALUE))
         );
 
-        setBounds(0, 0, 904, 501);
+        setBounds(0, 0, 890, 502);
     }// </editor-fold>//GEN-END:initComponents
 
     private void setupReportsScreen() {

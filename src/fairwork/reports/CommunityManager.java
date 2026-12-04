@@ -13,8 +13,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- * @version 1
- * @author mahaj
+ * 
+ * @author Ritika Mahajan
  * 
  */
 public class CommunityManager {

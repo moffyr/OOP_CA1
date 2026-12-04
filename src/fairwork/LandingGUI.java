@@ -87,7 +87,7 @@ public class LandingGUI extends javax.swing.JFrame {
                         .addComponent(rightsTitleLbl)
                         .addGap(40, 40, 40))))
             .addGroup(rightsPnlLayout.createSequentialGroup()
-                .addGap(70, 70, 70)
+                .addGap(69, 69, 69)
                 .addComponent(rightsOpenBtn)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -100,7 +100,7 @@ public class LandingGUI extends javax.swing.JFrame {
                 .addComponent(rightsPreviewLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(rightsOpenBtn)
-                .addGap(16, 16, 16))
+                .addGap(24, 24, 24))
         );
 
         rightsPnl1.setBackground(new java.awt.Color(255, 255, 255));
