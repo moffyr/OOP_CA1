@@ -91,7 +91,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         cmbFilterCategory = new javax.swing.JComboBox<>();
         btnShowFilter = new javax.swing.JButton();
         txtSearch = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        btnSearch = new javax.swing.JButton();
         btnBackToHome3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -500,8 +500,8 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
 
         txtSearch.addActionListener(this::txtSearchActionPerformed);
 
-        jButton1.setText("Search");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
         btnBackToHome3.setText("Home");
         btnBackToHome3.addActionListener(this::btnBackToHome3ActionPerformed);
@@ -525,7 +525,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                             .addGap(251, 251, 251)
                             .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jButton1))
+                            .addComponent(btnSearch))
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBrowsePostsTabLayout.createSequentialGroup()
                             .addComponent(pnlPostsList, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
@@ -541,7 +541,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                     .addComponent(cmbFilterCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnShowFilter)
                     .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(btnSearch))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlBrowsePostsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(pnlPostDetails, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -755,20 +755,6 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     private void tblPostsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPostsMouseClicked
         int selectedRow = tblPosts.getSelectedRow();
         displaySelectedPost(selectedRow);
-        if (selectedRow >= 0 && selectedRow < displayedPosts.size()) {
-            CommunityPost selectedPost = displayedPosts.get(selectedRow);
-            txtPostDisplay.setText(selectedPost.getDetails());
-
-            String commentsText = "";
-            if (selectedPost.getComments().isEmpty()) {
-                commentsText = "No comments yet.";
-            } else {
-                for (Comment comment : selectedPost.getComments()) {
-                    commentsText += comment.getCommentDetails() + "\n";
-                }
-            }
-            txtCommentsDisplay1.setText(commentsText);
-        }
     }//GEN-LAST:event_tblPostsMouseClicked
 
     private void chkSolutionAnonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkSolutionAnonActionPerformed
@@ -776,7 +762,28 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_chkSolutionAnonActionPerformed
 
     private void btnAddComment1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddComment1ActionPerformed
-        // TODO add your handling code here:
+        int selectedRow = tblPosts.getSelectedRow();
+        if (selectedRow < 0 || selectedRow >= displayedPosts.size()) {
+            JOptionPane.showMessageDialog(this, "Select a post in the table first.");
+            return;
+        }
+
+        String commentText = txtCommentInput.getText().trim();
+        if (commentText.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please enter a comment before clicking Add Comment.");
+            return;
+        }
+
+        int postId = displayedPosts.get(selectedRow).getPostId();
+        manager.addCommentToPost(postId, commentText, true);
+        manager.saveToFile();
+        txtCommentInput.setText("");
+        refreshPostsTable(manager.getAllPosts());
+        
+        if (selectedRow < tblPosts.getRowCount()) {
+            tblPosts.setRowSelectionInterval(selectedRow, selectedRow);
+            displaySelectedPost(selectedRow);
+        }
     }//GEN-LAST:event_btnAddComment1ActionPerformed
 
     private void btnLikePostActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLikePostActionPerformed
@@ -796,14 +803,14 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnLikePostActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         String keyword = txtSearch.getText().trim();
         if (keyword.isEmpty()) {
             refreshPostsTable(manager.getAllPosts());
             return;
         }
         refreshPostsTable(manager.searchPosts(keyword));
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnBackToHome2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToHome2ActionPerformed
         new fairwork.LandingGUI().setVisible(true);
@@ -854,6 +861,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     private javax.swing.JButton btnClearViolation;
     private javax.swing.JButton btnDeletePost;
     private javax.swing.JButton btnLikePost;
+    private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnShowFilter;
     private javax.swing.JButton btnSubmitSolution;
     private javax.swing.JButton btnSubmitViolation;
@@ -863,7 +871,6 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbFilterCategory;
     private javax.swing.JComboBox<String> cmbSolutionCategory;
     private javax.swing.JComboBox<String> cmbViolationCategory;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel lblCommentHeading;
     private javax.swing.JLabel lblIncidentDate;
     private javax.swing.JLabel lblPostsHeading;

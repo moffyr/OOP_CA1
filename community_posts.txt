@@ -1,7 +1,8 @@
-META|4|4
+META|4|5
 VIOLATION|1|Wages & Pay|14/11/2026|Unpaid Overtime Hours|Worked six extra hours across two shifts without overtime pay or time off in lieu.|true|2
 COMMENT|1|false|Keep copies of your clock-in times and rota sheets in case you raise a pay query.
 COMMENT|2|true|Same thing happened on late night shifts at my workplace last month.
-SOLUTION|2|Working Hours|Advance Shift Rota Publishing|Shift rotas are often posted less than 48 hours before start time.|Late roster changes make it hard to plan rest breaks and personal commitments.|Publish confirmed weekly rotas at least seven days in advance and log any last-minute changes.|false|3
+SOLUTION|2|Working Hours|Advance Shift Rota Publishing|Shift rotas are often posted less than 48 hours before start time.|Late roster changes make it hard to plan rest breaks and personal commitments.|Publish confirmed weekly rotas at least seven days in advance and log any last-minute changes.|false|4
 COMMENT|3|false|A clear weekly schedule would prevent a lot of last-minute cover stress.
+COMMENT|4|true|Thankyou for sharing your experiences
 VIOLATION|3|Safety|21/11/2026|Blocked Emergency Exit Door|Stock boxes were stacked in front of the rear fire exit corridor during restocking.|true|1
