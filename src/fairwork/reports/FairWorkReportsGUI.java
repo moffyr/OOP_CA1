@@ -550,6 +550,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
 
         tblPosts.setDefaultEditor(Object.class, null); // table cells cannot be edited directly
         btnSubmitSolution.setEnabled(false);
+        manager.loadFromFile(); 
         refreshPostsTable(manager.getAllPosts());
     }
 
@@ -575,6 +576,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_chkViolationAnonActionPerformed
 
     private void btnBackToHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToHomeActionPerformed
+        new fairwork.LandingGUI().setVisible(true);
         this.dispose();        
     }//GEN-LAST:event_btnBackToHomeActionPerformed
 
@@ -627,6 +629,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         SolutionSuggestion suggestion = new SolutionSuggestion(
                 manager.generatePostId(), title, problem, category, anonymous, problem, solution);
         manager.addPost(suggestion);
+        manager.saveToFile();
         refreshPostsTable(manager.getAllPosts());
         btnClearSolutionActionPerformed(null);
         JOptionPane.showMessageDialog(this, "Solution suggestion saved.");
@@ -655,6 +658,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
 
         int postId = displayedPosts.get(selectedRow).getPostId();
         manager.addCommentToPost(postId, commentText, true);
+        manager.saveToFile();
         txtCommentInput.setText("");
         refreshPostsTable(manager.getAllPosts());
     }//GEN-LAST:event_btnAddCommentActionPerformed
@@ -685,6 +689,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         ViolationReport report = new ViolationReport(
                 manager.generatePostId(), title, description, category, anonymous, date);
         manager.addPost(report);
+        manager.saveToFile();
         refreshPostsTable(manager.getAllPosts());
         btnClearViolationActionPerformed(null);
         JOptionPane.showMessageDialog(this, "Violation report saved.");
