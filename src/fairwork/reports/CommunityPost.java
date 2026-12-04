@@ -93,7 +93,7 @@ public class CommunityPost {
     
     //polymorphic methods
     public String getPostType(){
-        return "post";
+        return "Post";
     }
     public String getDetails(){
         String author = isAnonymous? "Anonymous" : "Community Member";

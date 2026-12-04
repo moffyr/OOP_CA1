@@ -107,7 +107,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
 
         txtIncidentDate.addActionListener(this::txtIncidentDateActionPerformed);
 
-        chkViolationAnon.setText("Post Anonamously");
+        chkViolationAnon.setText("Post Anonymously");
         chkViolationAnon.addActionListener(this::chkViolationAnonActionPerformed);
 
         btnClearViolation.setText("Clear");
@@ -133,10 +133,10 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 .addGroup(pnlReportCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlReportCardLayout.createSequentialGroup()
                         .addGroup(pnlReportCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(txtViolationDesc, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlReportCardLayout.createSequentialGroup()
-                                .addComponent(chkViolationAnon, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 83, Short.MAX_VALUE)
+                            .addComponent(txtViolationDesc)
+                            .addGroup(pnlReportCardLayout.createSequentialGroup()
+                                .addComponent(chkViolationAnon, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 75, Short.MAX_VALUE)
                                 .addComponent(btnClearViolation)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(btnSubmitViolation)))
@@ -227,7 +227,8 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
         txtProposedSolution.setRows(5);
         scrProposedSolution.setViewportView(txtProposedSolution);
 
-        chkSolutionAnon.setText("Post Anonamously");
+        chkSolutionAnon.setText("Post Anonymously");
+        chkSolutionAnon.addActionListener(this::chkSolutionAnonActionPerformed);
 
         btnClearSolution.setText("Clear");
         btnClearSolution.addActionListener(this::btnClearSolutionActionPerformed);
@@ -361,7 +362,7 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Type", "Categoty", "Comments", "Likes"
+                "Type", "Category", "Comments", "Likes"
             }
         ));
         tblPosts.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -717,6 +718,10 @@ public class FairWorkReportsGUI extends javax.swing.JFrame {
             txtCommentsDisplay1.setText(commentsText);
         }
     }//GEN-LAST:event_tblPostsMouseClicked
+
+    private void chkSolutionAnonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkSolutionAnonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkSolutionAnonActionPerformed
 
 
     /**

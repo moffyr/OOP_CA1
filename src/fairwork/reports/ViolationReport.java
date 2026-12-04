@@ -34,7 +34,7 @@ public class ViolationReport extends CommunityPost{
     //overriding methods- polymorphism
     @Override
     public String getPostType(){
-        return "violation";
+        return "Violation";
     }
     @Override
     public String getDetails(){
